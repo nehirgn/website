@@ -11,6 +11,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <!-- GSAP 3 & ScrollTrigger (jsDelivr CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     
     <link rel="stylesheet" href="style.css">
 </head>
@@ -29,19 +33,39 @@
         </div>
     </nav>
 
-    <!-- Bölüm 1: Kapak (Tam Ekran Yüksekliğinde) -->
-    <header class="section-kapak" id="kapak">
-        <div class="cover-image-container">
+    <!-- Bölüm 1: Kapak (400vh Kaydırmaya Bağlı Video Girişi) -->
+    <section class="scroll-hero" id="kapak">
+        <!-- 100vh Sticky Kapsayıcı (pin yerine CSS sticky) -->
+        <div class="sticky-video-container">
+            <!-- Video: muted, playsinline, preload="auto", no autoplay/loop, poster kapak görseli -->
+            <video id="hero-video" class="scroll-video" muted playsinline preload="auto" poster="images/Pembe Günbatımında Kedi Astronot.png">
+                <source src="Videolar/Video.mp4" type="video/mp4">
+            </video>
+
+            <!-- Hareketi azaltmayı seçen kullanıcılar için yedek kapak görseli -->
             <img src="images/Pembe Günbatımında Kedi Astronot.png" 
                  alt="Uçurumun kenarında pembe gökyüzü ve dağ manzarasına karşı günbatımını izleyen kedi astronot" 
-                 class="cover-img">
+                 class="reduced-motion-img">
+
+            <!-- Videonun üstünde sırayla beliren 3 yazı -->
+            <div class="hero-overlay">
+                <!-- 1. En başta adım -->
+                <div class="hero-text-card hero-text-1">
+                    <h1 class="glitch-title">[ NEHİR GÜNER ]</h1>
+                </div>
+
+                <!-- 2. Ortada tanıtım cümlem -->
+                <div class="hero-text-card hero-text-2">
+                    <p class="hero-tagline">&gt; Dijital evrende tasarım, kod ve yaratıcı fikirler üretiyorum.</p>
+                </div>
+
+                <!-- 3. Sona doğru kısa kapanış cümlesi -->
+                <div class="hero-text-card hero-text-3">
+                    <p class="hero-tagline">&gt; Dünyamı keşfetmek için kaydırmaya devam edin...</p>
+                </div>
+            </div>
         </div>
-        <div class="cover-content">
-            <h1 class="glitch-title">Nehir Güner</h1>
-            <p class="cover-tagline">Dijital evrende tasarım, kod ve yaratıcı fikirler üretiyorum.</p>
-            <a href="#hakkimda" class="ascii-btn">[ DEVAM ET ]</a>
-        </div>
-    </header>
+    </section>
 
     <div class="ascii-divider">+--------------------------------------------------------------------------+</div>
 

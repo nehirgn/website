@@ -31,12 +31,11 @@ html {
 body {
     background-color: #0c0d10;
     color: #f5f5f7;
-    padding-top: 60px; /* Sabit menü boşluğu */
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* ========================================================
-   SABİT ÜST MENÜ
+   SABİT ÜST MENÜ (Z-INDEX: 999)
    ======================================================== */
 .retro-nav {
     position: fixed;
@@ -102,7 +101,82 @@ body {
 }
 
 /* ========================================================
-   GENEL BÖLÜM BAŞLIKLARI VE KONTEYNER
+   BÖLÜM 1: KAPAK (400vh Kaydırmaya Bağlı Video Girişi)
+   - 400vh yükseklik
+   - position: sticky, top: 0, 100vh kapsayıcı (pin kullanılmaz)
+   - object-fit: cover video
+   ======================================================== */
+.scroll-hero {
+    height: 400vh;
+    position: relative;
+    background-color: #0c0d10;
+}
+
+.sticky-video-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0c0d10;
+}
+
+.scroll-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Hareketi azaltmayı seçenler için yedek kapak resmi */
+.reduced-motion-img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Videonun üstündeki metin katmanı */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding: 20px;
+}
+
+.hero-text-card {
+    position: absolute;
+    max-width: 850px;
+    padding: 25px 35px;
+    background-color: #0c0d10;
+    border: 2px dashed #ff2a85;
+    text-align: center;
+    opacity: 0; /* JS ile kontrol edilir */
+}
+
+.hero-text-1 {
+    opacity: 1; /* İlk yazı başta görünür */
+}
+
+.hero-text-card .glitch-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 28px;
+    color: #f5f5f7;
+    letter-spacing: 2px;
+}
+
+.hero-text-card .hero-tagline {
+    font-family: 'VT323', monospace;
+    font-size: 28px;
+    color: #ff2a85;
+    line-height: 1.4;
+}
+
+/* ========================================================
+   GENEL BÖLÜM KONTEYNERİ VE BAŞLIKLARI
    ======================================================== */
 .section-container {
     max-width: 1000px;
@@ -117,73 +191,6 @@ body {
     text-align: center;
     margin-bottom: 40px;
     letter-spacing: 1px;
-}
-
-/* ========================================================
-   BÖLÜM 1: KAPAK (TAM EKRAN YÜKSEKLİĞİNDE)
-   ======================================================== */
-.section-kapak {
-    min-height: calc(100vh - 60px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
-    border-bottom: 2px dashed #f5f5f7;
-}
-
-.cover-image-container {
-    width: 100%;
-    max-width: 900px;
-    border: 2px dashed #ff2a85;
-    margin-bottom: 30px;
-    background-color: #121316;
-}
-
-.cover-img {
-    width: 100%;
-    height: auto;
-    max-height: 480px;
-    object-fit: cover;
-    display: block;
-}
-
-.cover-content {
-    max-width: 800px;
-}
-
-.glitch-title {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 32px;
-    color: #f5f5f7;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    word-break: break-word;
-}
-
-.cover-tagline {
-    font-family: 'VT323', monospace;
-    font-size: 26px;
-    color: #ff2a85;
-    margin-bottom: 30px;
-}
-
-.ascii-btn {
-    display: inline-block;
-    padding: 10px 25px;
-    background-color: transparent;
-    color: #f5f5f7;
-    border: 2px dashed #ff2a85;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 13px;
-    text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.ascii-btn:hover {
-    background-color: #ff2a85;
-    color: #0c0d10;
 }
 
 /* ========================================================
@@ -331,7 +338,9 @@ body {
 }
 
 /* ========================================================
-   DUYARLILIK (RESPONSIVE)
+   DUYARLILIK / MOBİL (EKRAN <= 768px)
+   - 400vh yerine 100vh tek ekran
+   - Video otomatik döngüde oynar
    ======================================================== */
 @media (max-width: 768px) {
     .nav-container {
@@ -339,10 +348,6 @@ body {
         justify-content: center;
         gap: 8px;
         padding: 5px 10px;
-    }
-
-    body {
-        padding-top: 85px;
     }
 
     .retro-nav {
@@ -360,11 +365,19 @@ body {
         font-size: 18px;
     }
 
-    .glitch-title {
-        font-size: 22px;
+    .scroll-hero {
+        height: 100vh;
     }
 
-    .cover-tagline {
+    .hero-text-card {
+        padding: 15px 20px;
+    }
+
+    .hero-text-card .glitch-title {
+        font-size: 18px;
+    }
+
+    .hero-text-card .hero-tagline {
         font-size: 20px;
     }
 
@@ -385,6 +398,8 @@ body {
 
 /* ========================================================
    HAREKETİ AZALTMAYI SEÇEN KULLANICILAR (ACCESSIBILITY)
+   - prefers-reduced-motion: reduce
+   - Video oynamaz, yalnızca kapak görseli görünür
    ======================================================== */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -394,5 +409,26 @@ body {
     * {
         animation: none !important;
         transition: none !important;
+    }
+
+    .scroll-hero {
+        height: 100vh !important;
+    }
+
+    .scroll-video {
+        display: none !important;
+    }
+
+    .reduced-motion-img {
+        display: block !important;
+    }
+
+    .hero-text-1 {
+        opacity: 1 !important;
+    }
+
+    .hero-text-2,
+    .hero-text-3 {
+        display: none !important;
     }
 }
