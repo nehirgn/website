@@ -4,27 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nehir Güner | Kişisel Web Sitesi</title>
+    <meta name="description" content="Nehir Güner'in kişisel web sitesi. Yönetim Bilişim Sistemleri öğrencisi; müzik, spor ve sağlıklı beslenme ilgi alanları.">
     <!-- Maskot Favicon -->
-    <link rel="icon" type="image/png" href="images/Unknown.png">
+    <link rel="icon" type="image/jpeg" href="images/Unknown.jpg">
     
-    <!-- Google Fonts: Press Start 2P & VT323 -->
+    <!-- Google Fonts & CDN Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 
-    <!-- GSAP 3 & ScrollTrigger (jsDelivr CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <!-- GSAP 3 & ScrollTrigger (jsDelivr CDN, render-blocking olmaması için defer) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Sabit Üst Menü -->
-    <nav class="retro-nav" id="navbar">
+    <nav class="retro-nav" id="navbar" aria-label="Ana menü">
         <div class="nav-container">
             <a href="#kapak" class="nav-logo">[NG]</a>
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">[ MENU ]</button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#kapak">&gt; KAPAK</a></li>
                 <li><a href="#hakkimda">&gt; HAKKIMDA</a></li>
                 <li><a href="#ilgi-alanlarim">&gt; İLGİ ALANLARI</a></li>
@@ -33,19 +37,23 @@
         </div>
     </nav>
 
-    <!-- Bölüm 1: Kapak (400vh Kaydırmaya Bağlı Video Girişi) -->
+    <!-- Bölüm 1: Kapak (Kaydırmaya Bağlı Video Girişi) -->
     <section class="scroll-hero" id="kapak">
-        <!-- 100vh Sticky Kapsayıcı (pin yerine CSS sticky) -->
+        <!-- 100vh/100dvh Sticky Kapsayıcı (pin yerine CSS sticky) -->
         <div class="sticky-video-container">
-            <!-- Video: muted, playsinline, preload="auto", no autoplay/loop, poster kapak görseli -->
-            <video id="hero-video" class="scroll-video" muted playsinline preload="auto" poster="images/Pembe Günbatımında Kedi Astronot.png">
+            <!-- Yedek kapak görseli: video yüklenene dek veya oynatılamazsa zemin olarak görünür -->
+            <img src="images/Pembe Günbatımında Kedi Astronot.jpg"
+                 alt="Uçurumun kenarında pembe gökyüzü ve dağ manzarasına karşı günbatımını izleyen kedi astronot"
+                 width="1600"
+                 height="900"
+                 fetchpriority="high"
+                 decoding="async"
+                 class="hero-fallback-img">
+
+            <!-- Video: muted, playsinline, webkit-playsinline, preload="auto", poster kapak görseli -->
+            <video id="hero-video" class="scroll-video" muted playsinline webkit-playsinline preload="auto" poster="images/Pembe Günbatımında Kedi Astronot.jpg">
                 <source src="Videolar/Video.mp4" type="video/mp4">
             </video>
-
-            <!-- Hareketi azaltmayı seçen kullanıcılar için yedek kapak görseli -->
-            <img src="images/Pembe Günbatımında Kedi Astronot.png" 
-                 alt="Uçurumun kenarında pembe gökyüzü ve dağ manzarasına karşı günbatımını izleyen kedi astronot" 
-                 class="reduced-motion-img">
 
             <!-- Videonun üstünde sırayla beliren 3 yazı -->
             <div class="hero-overlay">
@@ -75,8 +83,11 @@
             <h2 class="section-heading">[ HAKKIMDA ]</h2>
             <div class="hakkimda-content">
                 <div class="mascot-wrapper">
-                    <img src="images/Unknown.png" 
-                         alt="Siyah ve neon pembe tonlarında retro astronot kedi maskotu" 
+                    <img src="images/Unknown.jpg"
+                         alt="Neon pembe zemin üzerinde pembe kulaklık takmış gülümseyen kedi maskotu"
+                         width="1254"
+                         height="1254"
+                         loading="lazy"
                          class="mascot-img">
                 </div>
                 <div class="hakkimda-text-box">
@@ -99,8 +110,11 @@
                 <!-- Kart 1: Müzik -->
                 <article class="retro-card">
                     <div class="card-image-box">
-                        <img src="images/Neon Pembe Kulaklıklı Müziksever Kedi.png" 
-                             alt="Pembe kulaklıklarıyla nostaljik pikapta plak dinleyen kedi" 
+                        <img src="images/Neon Pembe Kulaklıklı Müziksever Kedi.jpg"
+                             alt="Pembe kulaklıklarıyla nostaljik pikapta plak dinleyen kedi"
+                             width="1254"
+                             height="1254"
+                             loading="lazy"
                              class="card-img">
                     </div>
                     <div class="card-info">
@@ -112,8 +126,11 @@
                 <!-- Kart 2: Spor -->
                 <article class="retro-card">
                     <div class="card-image-box">
-                        <img src="images/Neon Pembe Uzay Kedisiyle Futbol.png" 
-                             alt="Uzay tulumu içinde antrenman yapan ve sporla güçlenen kedi astronot" 
+                        <img src="images/Neon Pembe Uzay Kedisiyle Futbol.jpg"
+                             alt="Pembe şeritli uzay tulumu içinde çim sahada futbol topuna vuran astronot kedi"
+                             width="1254"
+                             height="1254"
+                             loading="lazy"
                              class="card-img">
                     </div>
                     <div class="card-info">
@@ -125,8 +142,11 @@
                 <!-- Kart 3: Yemek -->
                 <article class="retro-card">
                     <div class="card-image-box">
-                        <img src="images/Pembe Kitap Okuyan Astronot Kedi.png" 
-                             alt="Rahatça uzanıp elindeki sağlıklı tarif ve beslenme kitabını dikkatle inceleyen astronot kedi" 
+                        <img src="images/Pembe Kitap Okuyan Astronot Kedi.jpg"
+                             alt="Çenesini patisine dayayıp açık pembe bir kitabı dikkatle okuyan astronot kedi"
+                             width="1254"
+                             height="1254"
+                             loading="lazy"
                              class="card-img">
                     </div>
                     <div class="card-info">
@@ -160,7 +180,5 @@
     <footer class="retro-footer">
         <p class="ai-credit">Bu sitedeki görseller yapay zekâ ile üretildi.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
