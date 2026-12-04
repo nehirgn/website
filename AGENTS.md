@@ -1,7 +1,7 @@
 # Bu sitenin kuralları
 - Site: tek sayfalık kişisel site. Dili Türkçe. Sahibi: Nehir Güner.
-- Görseller: kapak görseli images/Pembe Günbatımında Kedi Astronot.png, maskot images/Unknown.png. Maskot: kedi.
-- İlgi alanları: müzik, spor, yemek. Görselleri sırayla images/Neon Pembe Kulaklıklı Müziksever Kedi.png, images/Neon Pembe Uzay Kedisiyle Futbol.png ve images/Pembe Kitap Okuyan Astronot Kedi.png.
+- Görseller: kapak görseli images/cover-cat.jpg, maskot images/mascot-cat.jpg. Maskot: kedi.
+- İlgi alanları: müzik, spor, yemek. Görselleri sırayla images/music-cat.jpg, images/sports-cat.jpg ve images/book-cat.jpg.
 - Tarz: Retro / ASCII. Koyu zemin, açık renk yazı ve tek bir parlak vurgu rengi; başlıklarda Google Fonts'tan 'Press Start 2P', metinlerde 'VT323'; kutuların kenarlığı 2 piksel kesikli çizgi; bölümlerin arasında ASCII karakterlerinden ayraçlar (örneğin +----------+); gölge, renk geçişi ve yuvarlak köşe yok.
 - Renkler: aşağıda yazan üç renk. Tarz kurallarındaki renk adları yalnızca örnektir; öncelik bu üç renktedir.
 - Yasaklar: emoji yok, hazır ikon yok, hazır fotoğraf yok. Görsel olarak yalnızca resimler ve videolar klasörlerindeki dosyalar kullanılır.
